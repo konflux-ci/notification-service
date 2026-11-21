@@ -1,0 +1,39 @@
+# This workflow will build a golang project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
+
+name: Linting & Validation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+    - name: Validate AGENTS.md line count
+      run: |
+        MAX_LINES=300
+        ACTUAL_LINES=$(wc -l < AGENTS.md)
+        if [ "$ACTUAL_LINES" -gt "$MAX_LINES" ]; then
+          echo "::error::AGENTS.md has $ACTUAL_LINES lines, must be <= $MAX_LINES"
+          exit 1
+        fi
+
+    - name: Set up Go
+      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7
+      with:
+        go-version-file: go.mod
+
+    - name: Run Lint
+      run: make lint

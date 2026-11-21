@@ -1,0 +1,25 @@
+# Adds namespace to all resources.
+namespace: notification-controller
+
+# Value of this field is prepended to the
+# names of all resources, e.g. a deployment named
+# "wordpress" becomes "alices-wordpress".
+# Note that it should also match with the prefix (text before '-') of the namespace
+# field above.
+namePrefix: notification-controller-
+
+resources:
+# Add rbac resources
+- ../rbac
+# Add manager manifest
+- ../manager
+# Enable prometheus monitor
+- ../prometheus
+
+- metrics_service.yaml
+
+patches:
+- path: manager_metrics_patch.yaml
+  target:
+    name: controller-manager
+    kind: Deployment
