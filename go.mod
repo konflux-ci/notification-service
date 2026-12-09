@@ -8,7 +8,7 @@ require (
 	github.com/konflux-ci/operator-toolkit v0.0.0-20260921214948-0f252ff98994
 	github.com/onsi/ginkgo/v2 v2.34.0
 	github.com/onsi/gomega v1.44.0
-	github.com/tektoncd/pipeline v1.16.0
+	github.com/tektoncd/pipeline v1.19.0
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
 	knative.dev/pkg v0.0.0-20261106011441-a8ce7f3f6f84
